@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignacio Windhausen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --accent-color: #ffffff;
+            --link-color: #93c5fd;
+            --border-color: #1f2937;
+            --subtle-bg: #111827;
+        }
+
+        html {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: opacity 0.15s ease, color 0.15s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Simple Centered Top Navigation Menu */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0.95rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-brand {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--accent-color);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand:hover {
+            text-decoration: none;
+            opacity: 0.75;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Main Page Column */
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 3.25rem 1.25rem 4.5rem;
+        }
+
+        /* Profile Intro / Hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-photo-wrapper {
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 148px;
+            height: 148px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background-color: var(--subtle-bg);
+            display: block;
+        }
+
+        .hero-info h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--accent-color);
+            line-height: 1.15;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.65rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-meta a {
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-meta a:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* Section Layout */
+        section {
+            padding: 2.25rem 0;
+            border-bottom: 1px solid var(--border-color);
+            scroll-margin-top: 64px;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--accent-color);
+            margin-bottom: 1.25rem;
+        }
+
+        /* About Section */
+        .about-layout {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .about-photo {
+            width: 140px;
+            height: 170px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--subtle-bg);
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 0.97rem;
+            line-height: 1.75;
+        }
+
+        /* Entry Lists (Experience, Projects, Education) */
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.65rem;
+        }
+
+        .entry-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+        }
+
+        .entry-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .entry-date {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .entry-org {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 0.1rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .entry-bullets {
+            margin-left: 1.15rem;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .entry-bullets li {
+            margin-bottom: 0.3rem;
+        }
+
+        .entry-bullets li:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-detail {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Skills & Certifications */
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .skill-row strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .sub-heading {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .cert-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .cert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+
+        /* Interests Section */
+        .interests-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+            display: inline-block;
+            min-width: 82px;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 2.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 640px) {
+            .hero, .about-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.25rem;
+            }
+
+            .hero-meta {
+                justify-content: center;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                gap: 0.55rem 0.95rem;
+            }
+
+            .entry-header, .cert-item {
+                flex-direction: column;
+                gap: 0.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Menu -->
+    <header>
+        <nav class="nav-container" aria-label="Primary Navigation">
+            <a href="#top" class="nav-brand">Ignacio Windhausen</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#interests">Interests</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- Header with Photo -->
+        <div class="hero">
+            <div class="profile-photo-wrapper">
+                <img
+                    src="photo.jpg"
+                    alt="Ignacio Windhausen"
+                    class="profile-photo"
+                    onerror="this.onerror=null; this.src='https://placehold.co/300x300/f4f4f5/18181b?text=IW';"
+                >
+            </div>
+            <div class="hero-info">
+                <h1>Ignacio Windhausen</h1>
+                <p class="hero-subtitle">B.S. in Business Administration, Concentration in Marketing &mdash; University of Massachusetts Lowell</p>
+                <div class="hero-meta">
+                    <span>Boston, MA</span>
+                    <span>&middot;</span>
+                    <a href="mailto:ignacio.windhausen@gmail.com">ignacio.windhausen@gmail.com</a>
+                    <span>&middot;</span>
+                    <span>LinkedIn</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about">
+            <h2>About</h2>
+            <div class="about-layout">
+                <img
+                    src="IMG_5553_2.jpeg"
+                    alt="Ignacio Windhausen Portrait"
+                    class="about-photo"
+                    onerror="this.onerror=null; this.src='photo.jpg';"
+                >
+                <p class="about-text">
+                    Undergraduate student pursuing a Bachelor of Science in Business Administration with a Concentration in Marketing at the University of Massachusetts Lowell (Expected Graduation: May 2029, GPA: 3.9, Dean's List &amp; Chancellor's List). Experienced in team leadership, daily operations supervision, customer service, digital video editing, and soccer officiating across youth and adult leagues, with native fluency in Spanish and fluency in English and Italian.
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects & Extracurriculars -->
+        <section id="projects">
+            <h2>Projects &amp; Extracurriculars</h2>
+            <div class="entry-list">
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Marketing Principles Simulation</h3>
+                        <span class="entry-date">March 2026 &ndash; May 2026</span>
+                    </div>
+                    <div class="entry-org">Harvard Business Publishing</div>
+                    <ul class="entry-bullets">
+                        <li>Managed a web-based battery manufacturing company over 12 quarters to study the different areas of price point, customer retention, and retail distribution.</li>
+                        <li>Allocated money depending on the revenue in different sectors of the company to maximize profit.</li>
+                    </ul>
+                </article>
+
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Video Editor</h3>
+                        <span class="entry-date">January 2026 &ndash; Present</span>
+                    </div>
+                    <div class="entry-org">Individual TikTok &amp; Instagram Accounts</div>
+                    <ul class="entry-bullets">
+                        <li>Totaled over 1.4 million views across TikTok and Instagram film-editing accounts.</li>
+                        <li>Obtained more than 190,000 likes across both platforms.</li>
+                    </ul>
+                </article>
+
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Captain</h3>
+                        <span class="entry-date">September 2024 &ndash; November 2024</span>
+                    </div>
+                    <div class="entry-org">Lexington High School Men's Varsity Soccer Team</div>
+                    <ul class="entry-bullets">
+                        <li>Won the 2024 Middlesex League.</li>
+                        <li>Coordinated schedules for training sessions and team events.</li>
+                    </ul>
+                </article>
+
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Best Buddies</h3>
+                        <span class="entry-date">October 2023 &ndash; May 2025</span>
+                    </div>
+                    <div class="entry-org">Volunteer &amp; Collaborator</div>
+                    <ul class="entry-bullets">
+                        <li>Volunteered and collaborated closely with Best Buddies to provide kids with disabilities with a variety of games, entertainment, and hangouts to spend the day together.</li>
+                    </ul>
+                </article>
+
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Companion Club</h3>
+                        <span class="entry-date">October 2023 &ndash; January 2025</span>
+                    </div>
+                    <div class="entry-org">Lexington High School</div>
+                    <ul class="entry-bullets">
+                        <li>Collaborated with the local club "Companion Club," providing entertainment for the elderly at "Youville", an elderly home.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills & Certifications -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-list">
+                <div class="skill-row">
+                    <strong>Languages:</strong> Spanish (Native), English (Fluent), Italian (Fluent)
+                </div>
+                <div class="skill-row">
+                    <strong>Interpersonal:</strong> Team Leadership, Communication, Mentoring, Customer Service, Time Management
+                </div>
+                <div class="skill-row">
+                    <strong>Technical:</strong> Microsoft Excel, Microsoft Word, Canva, Adobe, CapCut, Wondershare Filmora
+                </div>
+            </div>
+
+            <h3 class="sub-heading">Licenses and Certifications</h3>
+            <ul class="cert-list">
+                <li class="cert-item">
+                    <span>CPR/AED/First Aid, American Red Cross, Massachusetts</span>
+                    <span class="entry-date">February 2023 &ndash; Present</span>
+                </li>
+                <li class="cert-item">
+                    <span>Grassroots Referee Certification, U.S. Soccer Referee Program</span>
+                    <span class="entry-date">August 2021 &ndash; Present</span>
+                </li>
+                <li class="cert-item">
+                    <span>National Italian Exam, Lexington High School: 2-time bronze medal</span>
+                    <span class="entry-date">March 2024 &ndash; March 2025</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="entry-list">
+                <article class="entry-item">
+                    <div class="entry-header">
+                        <h3 class="entry-title">University of Massachusetts Lowell &mdash; Lowell, MA</h3>
+                        <span class="entry-date">Expected Graduation Date: May 2029</span>
+                    </div>
+                    <div class="entry-org">Bachelor of Science in Business Administration, Concentration in Marketing</div>
+                    <p class="entry-detail"><strong>GPA:</strong> 3.9 &bull; Dean's List | Chancellor's List</p>
+                    <p class="entry-detail"><strong>Relevant coursework:</strong> Marketing, Calculus, Statistics, Entrepreneurship, Financial Accounting, Business Information Systems, Macro &amp; Microeconomics.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Interests -->
+        <section id="interests">
+            <h2>Interests</h2>
+            <p class="interests-text">Soccer, swimming, and playing durak.</p>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <strong>Location:</strong> Boston, MA
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong> <a href="mailto:ignacio.windhausen@gmail.com">ignacio.windhausen@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn:</strong> Ignacio Windhausen (LinkedIn)
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Ignacio Windhausen</span>
+        <span>Boston, MA</span>
+    </footer>
+
+</body>
+</html>
